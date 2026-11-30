@@ -667,14 +667,13 @@ gate results do not: the same broken code fails the same gate.
 
 **Windows.** The workflow `.github/workflows/lab-on-every-os.yml` runs the warm-up, the
 probes and the real hook programs on Windows, Linux and macOS, from PowerShell 7 and,
-on Windows, PowerShell 5.1. It passed on all three on 2026-11-23, run from a standalone
-copy of this folder. GitHub runs workflows only from a repository root, so in the
-`loop-lab` branch the file is a record, not a live check. It proves the handlers, not
-Copilot.
+on Windows, PowerShell 5.1. It runs on every push to this repository. It passed on all three
+with JDK 21 on 2026-11-23, and with Temurin 17.0.21 on 2026-11-30. It proves the
+handlers, not Copilot.
 
-**Subfolder.** Copilot started in this folder loads its hooks, and also the enclosing
-repository's root `AGENTS.md`. This folder's `AGENTS.md` tells the agent to ignore it.
-Checked 2026-11-23 on M-101 with `agentStop` on: see the last row of the table.
+**Earlier layout.** The rows marked `loop-lab` and the Windows laptop run below used
+an earlier copy of this lab, kept as a subfolder of a larger repository on a branch
+named `loop-lab`. The lab files were the same.
 
 **Windows laptop, 2026-11-23.** Windows 11, Windows PowerShell 5.1 only, JDK 21.0.9,
 Git for Windows 2.36 with `core.autocrlf=true`. The `loop-lab` branch cloned with
