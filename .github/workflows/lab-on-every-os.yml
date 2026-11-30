@@ -79,8 +79,10 @@ jobs:
           b="powershell -NoProfile -ExecutionPolicy Bypass -File"
           out=$($ps "$b hook-lab/probes.ps1 hook-lab/reference/policy.ps1" | tail -1)
           echo "$out"; case "$out" in *'8 passed, 0 failed'*) ;; *) exit 1 ;; esac
-          out=$($ps "$b hook-lab/probes.ps1" | tail -1)
+          status=0
+          out=$($ps "$b hook-lab/probes.ps1" | tail -1) || status=$?
           echo "$out"; case "$out" in *'0 passed, 8 failed'*) ;; *) exit 1 ;; esac
+          test "$status" -eq 1
           printf '{"stop_hook_active":false}' > event.json
           out=$($ps "$b hook-lab/stop.ps1 agentStop hook-lab/reference/policy.ps1" < event.json)
           echo "$out" | cut -c1-300
